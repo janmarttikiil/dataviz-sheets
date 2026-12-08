@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Class activity</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">Activity dashboard</p>
+        <h1>Class activity</h1>
+      </div>
+      <a class="json-link" href="/api/data" target="_blank" rel="noreferrer">
+        <span aria-hidden="true">{ }</span>
+        View data
+      </a>
+    </header>
+
+    <main>
+      <section class="dashboard-section" aria-labelledby="personal-heading">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Personal overview</p>
+            <h2 id="personal-heading">Your daily activity</h2>
+          </div>
+        </div>
+        <div class="chart-grid">
+          <article class="chart-card chart-card--wide">
+            <div class="card-heading">
+              <h3>Daily steps</h3>
+              <span class="metric-dot metric-dot--violet" aria-hidden="true"></span>
+            </div>
+            <div class="chart-wrap"><canvas id="steps" aria-label="Daily steps" role="img"></canvas></div>
+          </article>
+          <article class="chart-card chart-card--wide">
+            <div class="card-heading">
+              <h3>Daily total screen time</h3>
+              <span class="metric-dot metric-dot--orange" aria-hidden="true"></span>
+            </div>
+            <div class="chart-wrap"><canvas id="minutes" aria-label="Daily total screen time in minutes" role="img"></canvas></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="dashboard-section" aria-labelledby="participants-heading">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Participant comparisons</p>
+            <h2 id="participants-heading">Everyone in the class</h2>
+          </div>
+          <p class="legend-tip">Select a legend name to show or hide its line.</p>
+        </div>
+        <div class="chart-grid">
+          <article class="chart-card chart-card--wide">
+            <div class="card-heading"><h3>Steps by participant</h3></div>
+            <div class="chart-wrap chart-wrap--tall"><canvas id="all-steps" aria-label="Daily steps by participant" role="img"></canvas></div>
+          </article>
+          <article class="chart-card chart-card--wide">
+            <div class="card-heading"><h3>Screen time by participant</h3></div>
+            <div class="chart-wrap chart-wrap--tall"><canvas id="all-minutes" aria-label="Daily total screen time in minutes by participant" role="img"></canvas></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="dashboard-section" aria-labelledby="class-heading">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Class trends</p>
+            <h2 id="class-heading">Shared totals and averages</h2>
+          </div>
+        </div>
+        <div class="chart-grid">
+          <article class="chart-card">
+            <div class="card-heading"><h3>Total class steps per day</h3></div>
+            <div class="chart-wrap"><canvas id="total" aria-label="Total class steps by date" role="img"></canvas></div>
+          </article>
+          <article class="chart-card">
+            <div class="card-heading"><h3>Mean steps per participant</h3></div>
+            <p class="card-note">Numeric reports only, including recorded zeros.</p>
+            <div class="chart-wrap"><canvas id="mean" aria-label="Mean steps per participant by date" role="img"></canvas></div>
+          </article>
+          <article class="chart-card">
+            <div class="card-heading"><h3>Median steps per participant</h3></div>
+            <div class="chart-wrap"><canvas id="median" aria-label="Median steps per participant by date" role="img"></canvas></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="dashboard-section coverage-section" aria-labelledby="coverage-heading">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Data quality</p>
+            <h2 id="coverage-heading">How complete are our records?</h2>
+          </div>
+        </div>
+        <p class="coverage-summary" id="coverage-summary" role="status">Loading workbook records…</p>
+        <div class="chart-grid">
+          <article class="chart-card">
+            <div class="card-heading"><h3>Available readings by measurement</h3></div>
+            <div class="chart-wrap"><canvas id="coverage-overall" aria-label="Percentage of available step and screen-time readings" role="img"></canvas></div>
+          </article>
+          <article class="chart-card chart-card--wide">
+            <div class="card-heading"><h3>Participants reporting each day</h3></div>
+            <div class="chart-wrap"><canvas id="coverage-daily" aria-label="Daily percentage of participants reporting steps and screen time" role="img"></canvas></div>
+          </article>
+        </div>
+        <p id="coverage-finding" class="coverage-finding"></p>
+        <p class="data-note">Recorded zeros count as readings. Blank or text values do not. All dates in the workbook period are included, even empty or future dates. Missing readings do not mean zero activity.</p>
+      </section>
+    </main>
+
+    <p id="error" role="alert" class="error"></p>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
